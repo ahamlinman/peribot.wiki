@@ -14,8 +14,10 @@ and used in a compatible fashion). Data types for each field are specified.
 * **service** _(required)_: The service the message came from or is going to
   (e.g. `:groupme`) [Symbol]
 * **group** _(required)_: A unique ID for the group that the message came from
-  or is going to, unique across all messaging services (e.g.
-`'groupme/12345678'`) [String]
+  or is going to, unique across all messaging services [String]. The
+  recommended format is the name of the messaging service, followed by a
+  forward slash, followed by a service-specific group ID (e.g.
+  `'groupme/12345678'`).
 * from_name _(optional)_: The name of the user that sent the message being
   processed [String]
 * attachments _(optional)_: An array of attachments (see below) [Array]
