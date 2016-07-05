@@ -79,8 +79,8 @@ returned by `greet` in response.
 Handler methods are always called with keyword arguments, which vary based on
 the type of handler method (`greet` is a **command handler**). The double-splat
 (`**`) in the parameter list allows us to ignore these keyword arguments. See
-the documentation for Peribot::Service for more information on the different
-types of handler methods.
+[[Building Services]] to learn more about the types of handler methods provided
+by `Peribot::Service`.
 
 ## Adding Features to Your Bot
 
