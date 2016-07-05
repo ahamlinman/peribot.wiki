@@ -1,6 +1,3 @@
-Message Format
-==============
-
 As a message processing framework, it is important that Peribot defines a
 standard format for the messages it processes in order to ensure
 interoperability of various components. The following fields are defined for

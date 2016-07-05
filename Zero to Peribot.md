@@ -1,6 +1,3 @@
-Zero to Peribot
-===============
-
 ## Introduction
 
 This guide will show you how to create a simple GroupMe bot using Peribot and
