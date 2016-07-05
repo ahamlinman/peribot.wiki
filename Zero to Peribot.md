@@ -1,7 +1,7 @@
 ## Introduction
 
 This guide will show you how to create a simple GroupMe bot using Peribot and
-Peribot::GroupMe. **It is currently a work in progress! Please stay tuned!**
+Peribot::GroupMe.
 
 ## Setting Up
 
