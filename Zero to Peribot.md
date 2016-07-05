@@ -1,12 +1,23 @@
 ## Introduction
 
-This guide will show you how to create a simple GroupMe bot using Peribot and
-Peribot::GroupMe.
+This guide will show you how to create a very simple GroupMe bot using Peribot
+and Peribot::GroupMe. As part of this, you will learn how to set up and
+configure a bot. You will also get a very basic introduction to services.
+
+This guide assumes some familiarity with the [Ruby programming
+language](https://www.ruby-lang.org/en/), [Ruby
+gems](https://www.ruby-lang.org/en/libraries/), and
+[Bundler](http://bundler.io/). At the very least, you will need to [install
+Ruby](https://www.ruby-lang.org/en/documentation/installation/) on your system
+and run `gem install bundler`.
+
+I welcome suggestions for this tutorial! Please see my GitHub profile for my
+most up-to-date contact information.
 
 ## Setting Up
 
 1. Create a new directory to hold the files for your bot. (e.g. `mkdir mybot`)
-2. Create a `Gemfile` in your bot directory referencing Peribot and
+2. Create a Gemfile in your bot directory referencing Peribot and
    Peribot::GroupMe:
    ```ruby
    source 'https://rubygems.org'
@@ -23,6 +34,19 @@ Peribot::GroupMe.
 3. Fill in **all** fields. You may use `localhost` as your callback URL.
 4. View your access token under "Your Access Token" on the application
    information page. (It should be a 32-character hexadecimal string.)
+
+Alternatively, you can follow GroupMe's standard recommendation and click
+"Access Token" in the top navigation bar to obtain a personal access token. The
+benefit of this is that you do not need to fill out the full application form.
+The drawback is that (as far as I know) there is no easy way to revoke or
+regenerate this token should it become necessary (whereas the token obtained
+above can be revoked by deleting the application).
+
+**Either way, never share your access token!** It is functionally equivalent to
+your GroupMe username and password, and anyone who has it has complete control
+of your GroupMe account. (This is why I feel more secure knowing that I can
+revoke it if necessary. It's also why Peribot is open source &mdash; so you can
+see that nothing bad is going on behind your back.)
 
 ## Creating a GroupMe Bot
 
@@ -124,8 +148,9 @@ any) and double-check it for errors.
 
 ## Next Steps
 
-I plan to write more tutorials about Peribot in the future. In particular, I am
-considering a tutorial about more advanced techniques for maintaining bots and a
-tutorial on creating services. For now, I encourage you to take a look at the
-[documentation](http://www.rubydoc.info/github/ahamlinman/peribot/master) for
-the framework.
+* Read [[Building Services]] to learn more about services and how to create
+  them.
+* Take a look at the
+  [documentation](http://www.rubydoc.info/github/ahamlinman/peribot/master) for
+  the framework.
+* Return to the [[Home]] page for a full listing of the wiki's contents.
