@@ -4,11 +4,11 @@
 instance of a service class can send zero or more replies to any given message
 received by a bot.
 
-Although you can create a service from scratch (see the internals section
-below), it is much easier to extend the `Peribot::Service` class provided by
-Peribot. By extending this class, you can put your logic in simple **handler
-methods** and allow Peribot to handle the details of things like sending
-replies.
+Although you can create a service from scratch (the details are documented in
+Peribot's code), it is much easier to extend the `Peribot::Service` class
+provided by Peribot. By extending this class, you can put your logic in simple
+**handler methods** and allow Peribot to handle the details of things like
+sending replies.
 
 ## Handler Methods
 
@@ -108,26 +108,6 @@ Once again, we see a few more aspects of handler methods here:
   standard [[Message Format]]
 * In addition to the expected `on_listen`, listen handlers can be registered
   using `on_hear` (which reads a bit more naturally)
-
-## Service Internals
-
-Internally, a Peribot service only needs to properly implement two methods:
-`initialize` and `accept`.
-
-* `initialize` is called with two arguments: `bot` and `acceptor`.
-  - `bot` is the Peribot instance that was configured to use the service.
-    Services can use this to access configuration, storage, and other shared
-    resources.
-  - `acceptor` is an object that implements an `accept` method taking a
-    fully-formatted message (i.e. a hash) as its single parameter. Services use
-    this to send replies by calling `acceptor.accept reply` for each reply.
-* `accept` is called with a single argument: the message that should be
-  processed. Services can use the acceptor to send replies and/or perform other
-  actions based on the message and its content.
-
-`Peribot::Service` provides implementations of these methods for you. If you do
-not use `Peribot::Service` for any reason, you must provide proper
-implementations of these methods yourself.
 
 ## Using a Service
 
