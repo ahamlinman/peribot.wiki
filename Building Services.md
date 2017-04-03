@@ -123,7 +123,7 @@ If you do not extend `Peribot::Service`, you should provide a class-level
 
 ```ruby
 def self.register_into(bot)
-  bot.register self
+  bot.service.register self
 end
 ```
 
