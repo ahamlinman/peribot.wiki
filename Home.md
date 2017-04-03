@@ -10,6 +10,9 @@ references for individuals who want to develop with Peribot.
 
 * **[[Building Services]]**: A guide to how services in Peribot work, as well as
   how to create services with `Peribot::Service` and handler methods.
+* **[[How Peribot Thinks]]**: An overview of Peribot's lower-level architecture
+  that explains how `Peribot::Service` and `Peribot::Processor` work under the
+  hood. This guide also introduces the processing stages implemented by Peribot.
 
 ## References
 
