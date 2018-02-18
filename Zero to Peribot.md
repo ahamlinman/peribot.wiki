@@ -22,8 +22,8 @@ most up-to-date contact information.
    ```ruby
    source 'https://rubygems.org'
 
-   gem 'peribot', '~> 0.9.0', github: 'ahamlinman/peribot'
-   gem 'peribot-groupme', '~> 0.9.0', github: 'ahamlinman/peribot-groupme'
+   gem 'peribot', '~> 0.10.0', git: 'https://github.com/ahamlinman/peribot.git'
+   gem 'peribot-groupme', '~> 0.10.0', git: 'https://github.com/ahamlinman/peribot-groupme.git'
    ```
 3. Run `bundle install` to download the gems required for your bot.
 
