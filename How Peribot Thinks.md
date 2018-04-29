@@ -14,7 +14,7 @@ responds to a `call` method taking three things:
   * A message (in the standard [[Message Format]]) as the second positional
     argument
   * A block, taking a single argument, to which every resulting message is
-    yielded
+    yielded (we'll call it the "acceptor")
 
 The higher-level processing classes in Peribot (`Peribot::Processor` and
 `Peribot::Service`) each implement a `call` method that invokes them in the
@@ -64,10 +64,12 @@ group, messages are simply dropped.
 
 ## Processing Stages
 
-Peribot implements four stages of message processing:
+Peribot implements five stages of message processing:
 
+  * The **filter** stage, which accepts or drops incoming messages (without
+    modifying them)
   * The **preprocessor** stage, where all incoming messages can be transformed
-    or filtered
+    for downstream consumers if needed
   * The **service** stage, where multiple services act on a message and
     potentially create replies as a result
   * The **postprocessor** stage, where all outgoing messages from all services
@@ -75,15 +77,14 @@ Peribot implements four stages of message processing:
   * The **sender** stage, which sends replies back to the messaging platforms
     from which they came
 
-The preprocessor and postprocessor stages are each implemented using a
+The filter, preprocessor, and postprocessor stages are each implemented using a
 processor chain, while the service and sender stages are each implemented using
-a processor group. The overall pipeline is a processor chain (though it is not
-currently implemented as one — I should really fix that).
+a processor group. The overall pipeline is a processor chain.
 
-When Peribot receives a message, it runs through each of the four chains, in
-the order given above, to be processed. Individual processors queue up their
-work on background threads, asynchronously handle the message, and send their
-replies off to other processors.
+A message received by a Peribot instance runs through each of the five chains
+in the order given above. Individual processors queue up their work on
+background threads, asynchronously handle the message, and send their replies
+off to other processors.
 
 ### Using the Processors
 
@@ -103,8 +104,8 @@ The `accept` method supports an optional `stage:` keyword argument, which can
 be used to bypass parts of the overall pipeline and send a message directly
 into a given stage. This could be useful, for example, if a preprocessor needs
 to send a reply to a message. Although such functionality can be useful in
-certain cases (e.g. to implement a "welcome" system or a filter that indicates
-its presence to groups), it should be used carefully.
+certain cases (e.g. to implement a "welcome" system for your bot), it should be
+used carefully.
 
 ## Next Steps
 
